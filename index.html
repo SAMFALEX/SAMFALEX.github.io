@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mis herramientas</title>
+  <meta name="description" content="Herramientas personales: finanzas, teleprompter y más.">
+  <meta name="theme-color" content="#0d0d0d">
+  <meta name="format-detection" content="telephone=no">
+  <!-- Sin manifest ni service worker a propósito: esta portada abre en Safari normal.
+       Cada herramienta se instala desde su propia página, para que sus datos queden en su propia app. -->
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="gm-kit/tokens.css">
+  <link rel="stylesheet" href="gm-kit/components.css">
+  <style>
+    .topbar { position: static; background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: calc(var(--safe-top) + 28px); }
+    .intro { margin: 10px 0 0; color: var(--text-2); font-size: 15px; line-height: 1.45; }
+    .tools { display: grid; gap: 12px; }
+    .tools .tool { display: flex; align-items: center; gap: 14px; padding: 14px; margin: 0; transition: transform .2s var(--ease-out); }
+    .tool img { width: 60px; height: 60px; border-radius: 15px; flex: none; box-shadow: 0 0 0 1px var(--glass-line); }
+    .tool .grow { flex: 1; min-width: 0; }
+    .tool .name { font-size: 18px; font-weight: 800; letter-spacing: -.025em; }
+    .tool .desc { color: var(--text-2); font-size: 14px; margin-top: 2px; line-height: 1.35; }
+    .tool .go { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); flex: none; }
+    .tool .go svg { width: 18px; height: 18px; stroke-width: 2.4; }
+    .tool.soon { opacity: .55; box-shadow: none; border: 1px dashed var(--border); background: none; }
+    .tool.soon .ph { width: 60px; height: 60px; border-radius: 15px; flex: none; display: grid; place-items: center; background: var(--surface-2); color: var(--text-3); }
+    .tool.soon .ph svg { width: 26px; height: 26px; }
+    .tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-3); border: 1px solid var(--border); border-radius: var(--pill); padding: 3px 8px; flex: none; }
+    .tip { margin-top: 22px; }
+    .tip p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+    .tip b { color: var(--text); font-weight: 650; }
+    @media (hover: hover) { a.tool:hover { transform: translateY(-2px); } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Mis herramientas</h1>
+      <p class="intro">Apps personales para el día a día. Tus datos se quedan en tu dispositivo.</p>
+    </header>
+
+    <main>
+      <p class="section-title">Herramientas</p>
+      <nav class="tools" aria-label="Herramientas">
+        <a class="card tool" href="/mis-finanzas/">
+          <img src="icons/finanzas.png" alt="" width="60" height="60">
+          <div class="grow">
+            <div class="name">Gestión y Finanzas</div>
+            <div class="desc">Gastos, ingresos, tasas, metas y presupuestos en varias monedas.</div>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <a class="card tool" href="/teleprompter/">
+          <img src="icons/teleprompter.png" alt="" width="60" height="60">
+          <div class="grow">
+            <div class="name">Teleprompter</div>
+            <div class="desc">Lee tus guiones mientras grabas o presentas.</div>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+
+        <div class="card tool soon" aria-disabled="true">
+          <span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h10M5 18h7"/></svg></span>
+          <div class="grow">
+            <div class="name">Gestor de prompts</div>
+            <div class="desc">Biblioteca de prompts para IA.</div>
+          </div>
+          <span class="tag">Pronto</span>
+        </div>
+      </nav>
+
+      <section class="card tip">
+        <p class="label">Instalar en el iPhone</p>
+        <p style="margin-top:10px">Abre cada herramienta en <b>Safari</b> y toca <b>Compartir → Agregar a pantalla de inicio</b>. Cada una queda como app aparte, con sus propios datos.</p>
+      </section>
+
+      <p class="foot">samfalex.github.io</p>
+    </main>
+  </div>
+</body>
+</html>
